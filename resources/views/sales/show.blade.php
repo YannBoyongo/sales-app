@@ -85,7 +85,8 @@
                 <table class="app-table min-w-full text-sm">
                     <thead>
                         <tr>
-                            <th class="py-3.5 pl-5 pr-4">Produit</th>
+                            <th class="py-3.5 pl-5 pr-4">Code</th>
+                            <th class="py-3.5 px-4">Produit</th>
                             <th class="py-3.5 px-4">Emplacement</th>
                             <th class="py-3.5 px-4 text-right">Qté</th>
                             <th class="py-3.5 px-4 text-right">PU</th>
@@ -95,7 +96,8 @@
                     <tbody>
                         @foreach ($sale->items as $item)
                             <tr>
-                                <td class="py-3.5 pl-5 pr-4 font-medium text-neutral-900">{{ $item->product->name }}</td>
+                                <td class="py-3.5 pl-5 pr-4 font-mono text-xs text-neutral-600">{{ $item->product->sku ?: '—' }}</td>
+                                <td class="py-3.5 px-4 font-medium text-neutral-900">{{ $item->product->name }}</td>
                                 <td class="py-3.5 px-4">{{ $item->location->name }}</td>
                                 <td class="py-3.5 px-4 text-right tabular-nums">{{ $item->quantity }}</td>
                                 <td class="py-3.5 px-4 text-right tabular-nums">{{ \App\Support\Money::usd($item->unit_price) }}</td>
@@ -105,7 +107,7 @@
                     </tbody>
                     <tfoot class="border-t border-slate-200 bg-slate-50/60">
                         <tr>
-                            <th colspan="4" scope="row" class="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wide">
+                            <th colspan="5" scope="row" class="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wide">
                                 Montant à payer
                             </th>
                             <td class="px-5 py-3.5 text-right tabular-nums font-semibold text-neutral-900">
@@ -114,7 +116,7 @@
                         </tr>
                         @if (($sale->isPendingDiscount() && (float) ($sale->discount_requested_amount ?? 0) > 0) || ((float) ($sale->discount_amount ?? 0) > 0))
                             <tr>
-                                <th colspan="4" scope="row" class="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wide">
+                                <th colspan="5" scope="row" class="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wide">
                                     Remise
                                 </th>
                                 <td class="px-5 py-3.5 text-right tabular-nums font-medium text-amber-800">
@@ -123,7 +125,7 @@
                             </tr>
                         @endif
                         <tr>
-                            <th colspan="4" scope="row" class="px-5 py-3.5 text-left text-sm font-semibold">
+                            <th colspan="5" scope="row" class="px-5 py-3.5 text-left text-sm font-semibold">
                                 Nouveau total
                             </th>
                             <td class="px-5 py-3.5 text-right tabular-nums text-base font-bold text-primary">

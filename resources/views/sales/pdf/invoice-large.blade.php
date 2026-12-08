@@ -119,15 +119,17 @@
     <table class="items">
         <thead>
             <tr>
-                <th style="width: 48%;">Article</th>
+                <th style="width: 14%;">Code</th>
+                <th style="width: 38%;">Article</th>
                 <th class="r" style="width: 10%;">Qté</th>
-                <th class="r" style="width: 18%;">P.U.</th>
-                <th class="r" style="width: 18%;">Montant</th>
+                <th class="r" style="width: 16%;">P.U.</th>
+                <th class="r" style="width: 16%;">Montant</th>
             </tr>
         </thead>
         <tbody>
             @foreach ($sale->items as $item)
                 <tr>
+                    <td>{{ $item->product->sku ?: '—' }}</td>
                     <td>
                         {{ $item->product->name }}
                         @if ($item->is_addon)

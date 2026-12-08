@@ -4,163 +4,52 @@
     <meta charset="UTF-8">
     <title>Facture {{ $sale->reference }}</title>
     <style>
-        @page { margin: 36px 42px; }
+        @page { margin: 28px 32px; }
         * { box-sizing: border-box; }
         body {
             font-family: DejaVu Sans, sans-serif;
-            font-size: 10.5pt;
-            color: #1e293b;
-            line-height: 1.45;
+            font-size: 8pt;
+            color: #000;
+            line-height: 1.2;
             margin: 0;
         }
-        .accent-bar {
-            height: 5px;
-            background: #0f766e;
-            margin: 0 0 22px 0;
-            border-radius: 2px;
-        }
-        .header-table { width: 100%; border-collapse: collapse; margin-bottom: 28px; }
-        .header-table td { vertical-align: top; padding: 0; }
-        .logo-wrap {
-            width: 120px;
-            padding-right: 16px;
-        }
-        .logo-wrap img {
-            max-width: 112px;
-            max-height: 72px;
-            display: block;
-        }
-        .shop-name {
-            font-size: 18pt;
+        table { border-collapse: collapse; width: 100%; }
+        .header td { vertical-align: top; padding: 0 0 6px 0; }
+        .shop { font-size: 11pt; font-weight: bold; margin: 0 0 2px 0; }
+        .meta { font-size: 7.5pt; color: #333; margin: 0; }
+        .logo img { max-width: 64px; max-height: 40px; display: block; }
+        .doc { margin: 6px 0 8px 0; font-size: 7.5pt; }
+        .doc strong { font-size: 9pt; }
+        .bill { margin-bottom: 8px; font-size: 7.5pt; }
+        .bill td { padding: 1px 8px 1px 0; vertical-align: top; width: 50%; }
+        .bill .lbl { color: #444; }
+        table.items { border: 1px solid #000; }
+        table.items th {
+            font-size: 7pt;
             font-weight: bold;
-            color: #0f172a;
-            letter-spacing: -0.02em;
-            margin: 0 0 6px 0;
-        }
-        .shop-meta {
-            font-size: 9pt;
-            color: #475569;
-            margin: 0;
-        }
-        .shop-meta strong { color: #334155; }
-        .legal-row {
-            font-size: 8.5pt;
-            color: #64748b;
-            margin-top: 10px;
-            padding-top: 10px;
-            border-top: 1px solid #e2e8f0;
-        }
-        .legal-row span { margin-right: 14px; white-space: nowrap; }
-        .doc-title-row { width: 100%; margin-bottom: 22px; }
-        .doc-title-row td { vertical-align: bottom; }
-        .pill {
-            display: inline-block;
-            background: #f0fdfa;
-            color: #0f766e;
-            border: 1px solid #99f6e4;
-            font-size: 8pt;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            padding: 4px 10px;
-            border-radius: 4px;
-        }
-        .doc-h1 {
-            font-size: 22pt;
-            font-weight: bold;
-            color: #0f172a;
-            margin: 0;
-            letter-spacing: -0.03em;
-        }
-        .ref-block {
-            text-align: right;
-            font-size: 9pt;
-            color: #64748b;
-        }
-        .ref-block .ref-val {
-            font-size: 13pt;
-            font-weight: bold;
-            color: #0f172a;
-            display: block;
-            margin-top: 4px;
-        }
-        .two-col { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
-        .two-col td { width: 50%; vertical-align: top; padding: 0 12px 0 0; }
-        .two-col td:last-child { padding: 0 0 0 12px; }
-        .box {
-            border: 1px solid #e2e8f0;
-            border-radius: 6px;
-            padding: 14px 16px;
-            background: #f8fafc;
-        }
-        .box h3 {
-            margin: 0 0 10px 0;
-            font-size: 8pt;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: #64748b;
-            font-weight: bold;
-        }
-        .box p { margin: 0 0 4px 0; font-size: 9.5pt; color: #334155; }
-        .box .muted { color: #94a3b8; font-size: 8.5pt; }
-        table.lines {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 8px;
-        }
-        table.lines thead th {
-            background: #0f172a;
-            color: #f8fafc;
-            font-size: 8pt;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            font-weight: bold;
-            padding: 10px 12px;
             text-align: left;
+            padding: 3px 4px;
+            border: 1px solid #000;
+            background: #f5f5f5;
         }
-        table.lines thead th.r { text-align: right; }
-        table.lines tbody td {
-            padding: 10px 12px;
-            border-bottom: 1px solid #e2e8f0;
-            font-size: 9.5pt;
+        table.items th.r { text-align: right; }
+        table.items td {
+            font-size: 7.5pt;
+            padding: 2px 4px;
+            border: 1px solid #ccc;
             vertical-align: top;
         }
-        table.lines tbody tr:nth-child(even) td { background: #f8fafc; }
-        table.lines tbody td.r { text-align: right; }
-        .totals-wrap { margin-top: 20px; width: 100%; }
-        .totals-wrap td { vertical-align: top; }
-        .total-due {
-            width: 280px;
+        table.items td.r { text-align: right; white-space: nowrap; }
+        table.items tr { page-break-inside: avoid; }
+        .totals {
+            margin-top: 6px;
+            width: 42%;
             margin-left: auto;
-            border: 2px solid #0f766e;
-            border-radius: 8px;
-            overflow: hidden;
+            font-size: 7.5pt;
         }
-        .total-due .label {
-            background: #0f766e;
-            color: #fff;
-            padding: 10px 16px;
-            font-size: 9pt;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-        }
-        .total-due .amount {
-            padding: 14px 16px;
-            font-size: 18pt;
-            font-weight: bold;
-            color: #0f172a;
-            text-align: right;
-            background: #fff;
-        }
-        .footer {
-            margin-top: 36px;
-            padding-top: 16px;
-            border-top: 1px solid #e2e8f0;
-            font-size: 8.5pt;
-            color: #94a3b8;
-            text-align: center;
-        }
+        .totals td { padding: 2px 0; }
+        .totals .r { text-align: right; }
+        .totals .grand { font-weight: bold; font-size: 8.5pt; border-top: 1px solid #000; }
     </style>
 </head>
 <body>
@@ -171,102 +60,69 @@
             : (string) ($sale->discount_amount ?? '0');
         $finalAmount = $sale->expectedPayableAmount();
     @endphp
-    <div class="accent-bar"></div>
 
-    <table class="header-table">
+    <table class="header">
         <tr>
-            <td class="logo-wrap">
-                @if (!empty($logoDataUrl))
+            @if (!empty($logoDataUrl))
+                <td style="width: 70px;" class="logo">
                     <img src="{{ $logoDataUrl }}" alt="">
-                @endif
-            </td>
+                </td>
+            @endif
             <td>
-                <p class="shop-name">{{ $setting?->shopname ?? config('app.name', 'Commerce') }}</p>
-                @if ($setting && ($setting->address || $setting->phone || $setting->email))
-                    <p class="shop-meta">
-                        @if ($setting->address)
-                            <strong>Adresse</strong> - {{ $setting->address }}<br>
-                        @endif
-                        @if ($setting->phone)
-                            <strong>Tél.</strong> {{ $setting->phone }}
-                        @endif
-                        @if ($setting->phone && $setting->email) &nbsp;·&nbsp; @endif
-                        @if ($setting->email)
-                            <strong>Email</strong> {{ $setting->email }}
-                        @endif
-                    </p>
-                @endif
+                <p class="shop">{{ $setting?->shopname ?? config('app.name', 'Commerce') }}</p>
+                <p class="meta">
+                    @if ($setting?->address){{ $setting->address }}@endif
+                    @if ($setting?->phone) · {{ $setting->phone }}@endif
+                    @if ($setting?->email) · {{ $setting->email }}@endif
+                </p>
                 @if ($setting && ($setting->rccm || $setting->idnat || $setting->nif))
-                    <div class="legal-row">
-                        @if ($setting->rccm)<span><strong>RCCM</strong> {{ $setting->rccm }}</span>@endif
-                        @if ($setting->idnat)<span><strong>ID NAT</strong> {{ $setting->idnat }}</span>@endif
-                        @if ($setting->nif)<span><strong>NIF</strong> {{ $setting->nif }}</span>@endif
-                    </div>
+                    <p class="meta">
+                        @if ($setting->rccm)RCCM {{ $setting->rccm }}@endif
+                        @if ($setting->idnat) · ID NAT {{ $setting->idnat }}@endif
+                        @if ($setting->nif) · NIF {{ $setting->nif }}@endif
+                    </p>
                 @endif
             </td>
         </tr>
     </table>
 
-    <table class="doc-title-row">
+    <div class="doc">
+        <strong>Facture {{ $sale->reference }}</strong>
+        — {{ $sale->sold_at->translatedFormat('d/m/Y H:i') }}
+        — {{ $sale->branch->name }}
+    </div>
+
+    <table class="bill">
         <tr>
             <td>
-                <span class="pill">Document commercial</span>
-                <h1 class="doc-h1" style="margin-top: 10px;">Facture</h1>
+                <span class="lbl">Client :</span>
+                <strong>{{ $sale->displayClientName() ?: ($sale->payment_type === 'cash' ? 'Comptant' : '—') }}</strong>
+                @if ($sale->displayClientPhone())
+                    · {{ $sale->displayClientPhone() }}
+                @endif
             </td>
-            <td class="ref-block">
-                Référence
-                <span class="ref-val">{{ $sale->reference }}</span>
-                Date : {{ $sale->sold_at->translatedFormat('d/m/Y à H:i') }}
+            <td>
+                <span class="lbl">Vendeur :</span> {{ $sale->user->name }}
+                ·
+                <span class="lbl">Paiement :</span>
+                @if ($sale->payment_status === \App\Models\Sale::PAYMENT_STATUS_NOT_PAID)
+                    Non payé
+                @elseif ($sale->payment_status === \App\Models\Sale::PAYMENT_STATUS_PARTIALLY_PAID)
+                    Partiel
+                @else
+                    Payé
+                @endif
             </td>
         </tr>
     </table>
 
-    <table class="two-col">
-        <tr>
-            <td>
-                <div class="box">
-                    <h3>Facturé à</h3>
-                    <p><strong>{{ $sale->displayClientName() ?: ($sale->payment_type === 'cash' ? 'Client au comptant' : '-') }}</strong></p>
-                    @if ($sale->displayClientPhone())
-                        <p class="muted">Tél. {{ $sale->displayClientPhone() }}</p>
-                    @endif
-                    @if ($sale->payment_type === 'credit' && $sale->client_id)
-                        <p class="muted">Client enregistré (compte crédit).</p>
-                    @elseif ($sale->payment_type === 'cash' && $sale->displayClientName())
-                        <p class="muted">Coordonnées saisies sur la vente.</p>
-                    @elseif ($sale->payment_type === 'cash')
-                        <p class="muted">Vente au comptant sans identification client.</p>
-                    @endif
-                </div>
-            </td>
-            <td>
-                <div class="box">
-                    <h3>Détails</h3>
-                    <p><strong>Branche</strong> {{ $sale->branch->name }}</p>
-                    <p>
-                        <strong>Statut paiement</strong>
-                        @if ($sale->payment_status === \App\Models\Sale::PAYMENT_STATUS_NOT_PAID)
-                            Non payé
-                        @elseif ($sale->payment_status === \App\Models\Sale::PAYMENT_STATUS_PARTIALLY_PAID)
-                            Partiellement payé
-                        @else
-                            Entièrement payé
-                        @endif
-                    </p>
-                    <p><strong>Vendeur</strong> {{ $sale->user->name }}</p>
-                </div>
-            </td>
-        </tr>
-    </table>
-
-    <table class="lines">
+    <table class="items">
         <thead>
             <tr>
-                <th>Produit</th>
-                <th>Emplacement</th>
-                <th class="r">Qté</th>
-                <th class="r">Prix unit.</th>
-                <th class="r">Montant</th>
+                <th style="width: 48%;">Article</th>
+                <th class="r" style="width: 10%;">Qté</th>
+                <th class="r" style="width: 18%;">P.U.</th>
+                <th class="r" style="width: 18%;">Montant</th>
             </tr>
         </thead>
         <tbody>
@@ -274,45 +130,39 @@
                 <tr>
                     <td>
                         {{ $item->product->name }}
-                        @if (!empty($item->reference))
-                            <br><span style="font-size: 8pt; color: #64748b;">Réf. {{ $item->reference }}</span>
+                        @if ($item->is_addon)
+                            <span style="font-size: 6.5pt;"> (complément)</span>
                         @endif
                     </td>
-                    <td>{{ $item->location->name }}</td>
-                    <td class="r">{{ $item->quantity }}</td>
+                    <td class="r">{{ \App\Support\StockQuantity::format($item->quantity) }}</td>
                     <td class="r">{{ \App\Support\Money::usd($item->unit_price) }}</td>
-                    <td class="r"><strong>{{ \App\Support\Money::usd($item->line_total) }}</strong></td>
+                    <td class="r">{{ \App\Support\Money::usd($item->line_total) }}</td>
                 </tr>
             @endforeach
         </tbody>
     </table>
 
-    <table class="totals-wrap">
+    <table class="totals">
         <tr>
-            <td></td>
-            <td style="width: 300px;">
-                <div style="margin-bottom: 8px; font-size: 10pt;">
-                    <div style="display:flex; justify-content:space-between;"><span>Montant à payer</span><span>{{ \App\Support\Money::usd($baseAmount) }}</span></div>
-                    @if (bccomp($discountValue, '0.00', 2) === 1)
-                        <div style="display:flex; justify-content:space-between; margin-top:4px; {{ $sale->isPendingDiscount() ? 'color:#92400e;' : '' }}">
-                            <span>Remise{{ $sale->isPendingDiscount() ? ' (en attente)' : '' }}</span>
-                            <span>− {{ \App\Support\Money::usd($discountValue) }}</span>
-                        </div>
-                    @endif
-                </div>
-                <div class="total-due">
-                    <div class="label">Nouveau total</div>
-                    <div class="amount">{{ \App\Support\Money::usd($finalAmount) }}</div>
-                </div>
-                @if ($sale->sale_status === \App\Models\Sale::STATUS_PENDING_DISCOUNT)
-                    <p style="margin-top:8px; font-size:9pt; color:#92400e;">Remise en attente d’approbation administrative.</p>
-                @endif
-            </td>
+            <td>Sous-total</td>
+            <td class="r">{{ \App\Support\Money::usd($baseAmount) }}</td>
         </tr>
+        @if (bccomp($discountValue, '0.00', 2) === 1)
+            <tr>
+                <td>Remise{{ $sale->isPendingDiscount() ? ' (attente)' : '' }}</td>
+                <td class="r">− {{ \App\Support\Money::usd($discountValue) }}</td>
+            </tr>
+        @endif
+        <tr class="grand">
+            <td>Total</td>
+            <td class="r">{{ \App\Support\Money::usd($finalAmount) }}</td>
+        </tr>
+        @if ($sale->payment_type === 'credit' && bccomp((string) ($sale->balance_amount ?? '0'), '0', 2) === 1)
+            <tr>
+                <td>Solde dû</td>
+                <td class="r">{{ \App\Support\Money::usd($sale->balance_amount) }}</td>
+            </tr>
+        @endif
     </table>
-
-    <div class="footer">
-        Merci pour votre achat. - {{ $setting?->shopname ?? config('app.name') }}
-    </div>
 </body>
 </html>
